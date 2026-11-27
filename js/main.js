@@ -118,6 +118,9 @@ tourList.addEventListener("click", function(event) {
 });
 
 // PART D: FILTER AND SEARCH
+// Keeps the selected category and search text.
+let activeCategory = "All";
+let query = "";
 // - Two state variables: activeCategory and query.
 // - One update() function: filter the items, draw them, update #count.
 // - Category buttons (.filter-btn) set activeCategory, move is-active and aria-pressed.
