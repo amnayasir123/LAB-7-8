@@ -153,7 +153,7 @@ function update() {
 // Displays all items when the page first loads!!
 update();
 
-// Handles clicks on the category filter buttons.
+// Handles clicks on the category filter buttons
 const filterButtons = document.querySelectorAll(".filter-btn");
 
 filterButtons.forEach(function(button) {
@@ -171,6 +171,16 @@ filterButtons.forEach(function(button) {
     update();
   });
 });
+
+
+// Updates the results when the user types in the search box and shows what you want!
+const searchBox = document.querySelector("#searchBox");
+
+searchBox.addEventListener("input", function() {
+  query = searchBox.value.trim().toLowerCase();
+  update();
+});
+
 
 
 
