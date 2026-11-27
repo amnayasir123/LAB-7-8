@@ -117,10 +117,63 @@ tourList.addEventListener("click", function(event) {
   savedCount.textContent = savedItems.length;
 });
 
+
+
 // PART D: FILTER AND SEARCH
 // Keeps the selected category and search text.
 let activeCategory = "All";
 let query = "";
+
+// Gets the results count element
+const count = document.querySelector("#count");
+
+// Filters the items and updates the cards and count
+function update() {
+  const filteredItems = items.filter(function(item) {
+    const matchesCategory =
+      activeCategory === "All" || item.category === activeCategory;
+
+    const matchesSearch =
+      (item.title + " " + item.category).toLowerCase().includes(query);
+
+    return matchesCategory && matchesSearch;
+  });
+
+  // Displays the matching cards
+  tourList.innerHTML = filteredItems.map(cardHTML).join("");
+
+  // Updates the results count
+  if (filteredItems.length === 0) {
+    count.textContent = "No items found.";
+  } else {
+    count.textContent = `Showing ${filteredItems.length} of ${items.length} items`;
+  }
+}
+
+// Displays all items when the page first loads!!
+update();
+
+// Handles clicks on the category filter buttons.
+const filterButtons = document.querySelectorAll(".filter-btn");
+
+filterButtons.forEach(function(button) {
+  button.addEventListener("click", function() {
+    activeCategory = button.dataset.category;
+
+    filterButtons.forEach(function(btn) {
+      btn.classList.remove("is-active");
+      btn.setAttribute("aria-pressed", "false");
+    });
+
+    button.classList.add("is-active");
+    button.setAttribute("aria-pressed", "true");
+
+    update();
+  });
+});
+
+
+
 // - Two state variables: activeCategory and query.
 // - One update() function: filter the items, draw them, update #count.
 // - Category buttons (.filter-btn) set activeCategory, move is-active and aria-pressed.
